@@ -1,0 +1,73 @@
+# 工业品获客任务书配置模板（通用骨架，按行业改写）
+# 渲染：python scripts/apply_config.py --config config/industry_lead_config.yaml --city 宁波
+
+product:
+  name: 工业设备
+  categories: [化工装备, 食品包装机械, 新能源电池材料, 半导体设备]
+  spec_keywords: [成套设备, 生产线, 供应商, 集成]
+  substitutes: [进口设备]
+  note: 品类词用于拼接检索式；spec_keywords 用于追加规格限定
+
+domains:
+  - 化工装备
+  - 食品包装机械
+  - 新能源电池材料
+  - 半导体设备
+
+cities:
+  - name: 宁波
+    tier: 1
+  - name: 嘉兴
+    tier: 2
+  - name: 湖州
+    tier: 2
+
+channels:
+  - {name: 环评与环保验收公示, mandatory: true,  hit_rate: 高}
+  - {name: 上市公司公开信息,   mandatory: true,  hit_rate: 高}
+  - {name: 招投标与中标公告,   mandatory: true,  hit_rate: 高}
+  - {name: 协会会员与展会名录, mandatory: true,  hit_rate: 中高}
+  - {name: 官网部门分机表,     mandatory: true,  hit_rate: 中}
+  - {name: 招聘与人力渠道,     mandatory: true,  hit_rate: 低}
+  - {name: 专利与发明人,       mandatory: true,  hit_rate: 中}
+  - {name: 行业平台企业联系人, mandatory: true,  hit_rate: 中}
+  - {name: 政府主管部门窗口,   mandatory: true,  hit_rate: 辅助}
+  - {name: 搜索引擎组合词,     mandatory: false, hit_rate: 中}
+  - {name: 企业官网,           mandatory: false, hit_rate: 中}
+  - {name: 工商公开信息,       mandatory: false, hit_rate: 高}
+  - {name: 垂直行业媒体,       mandatory: false, hit_rate: 中}
+  - {name: 地图与黄页,         mandatory: false, hit_rate: 低}
+
+mandatory:
+  - 环评与环保验收公示
+  - 上市公司公开信息
+  - 招投标与中标公告
+  - 协会会员与展会名录
+  - 官网部门分机表
+  - 招聘与人力渠道
+  - 专利与发明人
+  - 行业平台企业联系人
+  - 政府主管部门窗口
+
+exclusions:
+  - name: 同行（同品类可替代 + 自有产线 + 客户重叠）
+    test: 三个维度全部命中才排除；命中 1-2 个判复合身份并保留
+  - name: 纯贸易商无终端需求
+    test: 经营范围只有批发/佣金/代理，无生产或工程实施
+  - name: 主体已注销或吊销
+    test: 工商状态非存续/在业
+  - name: 信息严重失真
+    test: 联系方式与工商主体不一致且无第二来源
+
+fields:
+  - {key: company,  label: 企业名称}
+  - {key: city,     label: 所在城市}
+  - {key: domain,   label: 应用域}
+  - {key: grade,    label: 级别}
+  - {key: product,  label: 对口产品}
+  - {key: evidence, label: 需求证据}
+  - {key: contact,  label: 联系人}
+  - {key: role,     label: 联系人角色}
+  - {key: phone,    label: 电话}
+  - {key: source,   label: 具体出处}
+  - {key: status,   label: 核验状态}
